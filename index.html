@@ -72,8 +72,12 @@ footer{background:#10052a;padding-block:26px 110px}
 #board .m>span:not(.sc,.ed){display:flex;align-items:center;gap:12px}
 #board .m>:first-child{justify-content:flex-end}
 .av{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--pink);color:#fff;font-weight:700;font-size:18px;border:2px solid var(--sun)}
+#list .m{padding:6px 8px;gap:6px;font-size:15px}#list .sc{min-width:46px;padding:1px 4px}
+#list .m>span:not(.sc){display:flex;align-items:center;gap:6px;line-height:1.15}
+#list .m>span:first-child{justify-content:flex-end}
+#list .av{width:28px;height:28px;font-size:13px;border-width:1px}
 #table .av{width:34px;height:34px;font-size:16px;border-color:var(--dark);vertical-align:middle;margin-right:8px}
-@media(max-width:600px){#board .m>span:not(.sc,.ed){flex-direction:column;gap:4px;text-align:center}#board .m>span:first-child:not(.sc,.ed){flex-direction:column-reverse}#table .av{width:24px;height:24px;font-size:13px;border-width:1px;margin-right:5px}}
+@media(max-width:600px){#list .m{font-size:14px;gap:5px}#list .m>span:not(.sc){gap:5px}#list .av{width:26px;height:26px}#board .m>span:not(.sc,.ed){flex-direction:column;gap:4px;text-align:center}#board .m>span:first-child:not(.sc,.ed){flex-direction:column-reverse}#table .av{width:24px;height:24px;font-size:13px;border-width:1px;margin-right:5px}}
 </style>
 </head>
 <body>
@@ -148,7 +152,7 @@ const drawTable=()=>{const T=Object.fromEntries(names.map(n=>[n,{n,p:0,w:0,d:0,l
   const pts=t=>t.w*3+t.d;
   $('rows').innerHTML=Object.values(T).sort((x,y)=>pts(y)-pts(x)||(y.f-y.a)-(x.f-x.a)||y.f-x.f||(nm(x.n).toLowerCase()<nm(y.n).toLowerCase()?-1:1)).map((t,i)=>{const g=t.f-t.a;return `<tr><td><i>${i+1}</i>${av(t.n)}${esc(nm(t.n))}</td>${[t.p,t.w,t.d,t.l,t.f,t.a,g>0?'+'+g:g,pts(t)].map(v=>`<td>${v}</td>`).join('')}</tr>`}).join('');
   $('prog').textContent=c+' '+tx('played')+(saved.updated?'. '+tx('updated')+' '+new Date(saved.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}):'')};
-const drawList=()=>{$('list').innerHTML=D.map(d=>{const ms=d.m.filter(m=>!who||m.a===who||m.b===who);return `<div><h3>${esc(tx('md'))} ${d.n}, ${day(dd(d),{weekday:'short',day:'numeric',month:'short'})}</h3><div>${ms.map(m=>row(m)).join('')}</div></div>`}).join('')};
+const drawList=()=>{$('list').innerHTML=D.map(d=>{const ms=d.m.filter(m=>!who||m.a===who||m.b===who);return `<div><h3>${esc(tx('md'))} ${d.n}, ${day(dd(d),{weekday:'short',day:'numeric',month:'short'})}</h3><div>${ms.map(m=>row(m,false,true)).join('')}</div></div>`}).join('')};
 const showDay=()=>{const b=$('days').querySelector('[aria-pressed=true]');$('days').scrollLeft=b.offsetLeft-$('days').offsetLeft-16};
 $('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.n;for(const x of $('days').children)x.setAttribute('aria-pressed',x===b);drawBoard()};
 $('who').onchange=e=>{who=e.target.value;drawList()};
