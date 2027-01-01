@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dominators admin</title>
+<meta name="description" content="Fixtures, results and points table">
+<meta property="og:title" content="DOMINATORS eFootball league">
+<meta property="og:description" content="Fixtures, results and points table">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style id="css">
+:root{--bg:#190a3c;--panel:#26125a;--line:#45308a;--ink:#fff;--soft:#cabdf0;--sun:#ffd21f;--pink:#f01f83;--dark:#190a3c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5vw,42px)}
+p{margin:0}
+.in{max-width:1080px;margin:auto;padding-inline:16px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#top{background:var(--pink);overflow:hidden}
+#top .in{position:relative;padding-block:24px 22px}
+#top h1{font-size:clamp(46px,11vw,92px)}
+#top p{font-weight:600;font-size:18px;max-width:19em}
+#top svg{position:absolute;right:-28px;top:4px;height:190px}
+#top nav{display:flex;gap:8px;margin-top:16px;position:relative;flex-wrap:wrap}
+#top a{background:var(--dark);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;min-height:44px}
+section{padding-block:28px}
+#days{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;margin-inline:-16px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#days button{flex:none;width:76px;min-height:58px;border:0;border-radius:10px;background:var(--panel);line-height:1.2;padding:6px}
+#days b{display:block;font-size:18px}
+#days span{font-size:14px;color:var(--soft)}
+#days .full{box-shadow:inset 0 -4px var(--pink)}
+#days [aria-pressed=true]{background:var(--sun);color:var(--dark)}
+#days [aria-pressed=true] span{color:var(--dark)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
+.tag{background:var(--sun);color:var(--dark);font-weight:700;border-radius:6px;padding:3px 10px}
+.m{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;min-height:58px;padding:8px 12px;background:var(--panel);border-bottom:2px solid var(--bg);font-weight:600;font-size:clamp(17px,2.6vw,22px)}
+.m:first-child{border-radius:12px 12px 0 0}.m:last-child{border-radius:0 0 12px 12px}
+.m>:first-child{text-align:right}
+.m>span{overflow-wrap:anywhere}
+.win{color:var(--sun)}
+.sc{min-width:72px;text-align:center;border-radius:8px;padding:4px 10px;font-weight:700;border:2px solid var(--line);color:var(--soft)}
+.sc.done{background:#fff;border-color:#fff;color:var(--dark)}
+.ed{display:flex;gap:6px}
+.ed input{width:48px;height:44px;text-align:center;font-size:20px;font-weight:700;background:#fff;color:var(--dark);border:0;border-radius:8px}
+#table{background:var(--sun);color:var(--dark)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:18px;font-variant-numeric:tabular-nums}
+th{font-size:14px;font-weight:700;text-align:center}
+th,td{padding:9px 4px;text-align:center}
+th:first-child,td:first-child{text-align:left}
+td{border-top:2px solid #d9ac00;font-weight:600}
+td:first-child i{display:inline-block;width:1.6em;font-style:normal}
+td:last-child{font-size:22px;font-weight:700}
+#table small{font-size:15px;display:block;margin-top:12px}
+select{background:var(--panel);border:2px solid var(--line);border-radius:8px;min-height:46px;padding:0 12px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px 20px}
+#list h3{margin:0 0 6px;font-size:18px;color:var(--sun)}
+#list .m{font-size:16px;min-height:42px;padding:5px 8px}
+#list .sc{min-width:54px;padding:1px 6px}
+footer{background:#10052a;padding-block:26px 110px}
+#rules{display:flex;flex-wrap:wrap;gap:6px 22px;padding:0;margin:10px 0 18px;list-style:none;font-weight:600}
+#admin,#bar button{border:0;border-radius:8px;min-height:46px;padding:0 18px;font-weight:700;background:var(--sun);color:var(--dark)}
+#bar{position:fixed;inset:auto 0 0;background:#fff;color:var(--dark);padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
+#bar #cancel{background:#e5dff5}
+#bar[hidden]{display:none}
+@media(max-width:600px){.m{font-size:16px;padding:8px;gap:8px}.sc{min-width:52px;padding:4px 6px}.ed{gap:4px}.ed input{width:44px}#top a{padding:10px 11px}#top nav{gap:6px}th,td{letter-spacing:-.01em}#top svg{height:130px;right:-34px}table{font-size:15px}th{font-size:13px}th,td{padding:9px 2px}td:first-child i{width:1.35em}td:last-child{font-size:18px}.in{padding-inline:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#board .m>span:not(.sc,.ed){display:flex;align-items:center;gap:12px}
+#board .m>:first-child{justify-content:flex-end}
+.av{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--pink);color:#fff;font-weight:700;font-size:18px;border:2px solid var(--sun)}
+#table .av{width:34px;height:34px;font-size:16px;border-color:var(--dark);vertical-align:middle;margin-right:8px}
+@media(max-width:600px){#board .m>span:not(.sc,.ed){flex-direction:column;gap:4px;text-align:center}#board .m>span:first-child:not(.sc,.ed){flex-direction:column-reverse}#table .av{width:24px;height:24px;font-size:13px;border-width:1px;margin-right:5px}}
+#setup{background:#fff;color:var(--dark);padding-block:22px}#setup h2{margin-bottom:8px}#setup ol{margin:0 0 14px;padding-left:1.3em}#setup li{margin:8px 0}#setup a{color:#b80058;font-weight:700}#setup input{background:#fff;color:var(--dark);width:min(100%,420px);height:46px;border:2px solid var(--dark);border-radius:8px;padding:0 12px;font-size:16px}#setup button{border:0;border-radius:8px;min-height:46px;padding:0 18px;font-weight:700;background:var(--sun);color:var(--dark);margin-top:8px}#texts h3{margin:24px 0 8px;color:var(--sun)}.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}.f label{font-size:15px;color:var(--soft)}.f input,.f textarea{display:block;width:100%;min-height:44px;font:inherit;font-size:16px;background:#fff;color:var(--dark);border:0;border-radius:8px;padding:8px 10px;margin-top:3px;color-scheme:light}#live{overflow-wrap:anywhere}[hidden],.locked #app,.locked #bar,.locked #top nav{display:none!important}
+</style>
+</head>
+<body class="locked">
+<header id="top"><div class="in">
+<svg viewBox="0 0 220 200" aria-hidden="true"><circle cx="120" cy="134" r="64" fill="#fff"/><path d="M120 198a64 64 0 0 0 52-101c4 50-30 84-92 87a64 64 0 0 0 40 14z" fill="#dccdf5"/><path d="M120 108l24 17-9 28h-30l-9-28zM120 70l20 3-20 14-20-14zM181 116l3 22-18-7 2-24zM59 116l13-9 2 24-18 7zM150 191l-16 5 3-22 22-2zM90 191l-9-19 22 2 3 22z" fill="#190a3c"/><path d="M120 87v21M144 125l22-6M135 153l9 20M105 153l-9 20M96 125l-22-6" stroke="#190a3c" stroke-width="4"/><path d="M68 76L54 20l34 24 32-40 32 40 34-24-14 56q-52-16-104 0z" fill="#ffd21f"/><path d="M120 4l32 40 34-24-14 56q-24-8-52-8z" fill="#e8ae00"/></svg>
+<h1 data-t="title">DOMINATORS</h1>
+<p data-t="sub">eFootball league, January 2027</p>
+<nav><a href="#texts">নাম ও লেখা</a><a href="#matches" data-t="matches">Matches</a><a href="#table" data-t="table">Points table</a><a href="#all" data-t="all">All fixtures</a></nav>
+</div></header>
+<div id="setup"><div class="in">
+<div id="off"><h2>Admin login</h2><p>শুধু admin ঢুকতে পারবে। Code একবার বসালে এই phone বা PC মনে রাখবে।</p><ol>
+<li><a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Dominators" target="_blank" rel="noopener">এখানে চাপো</a>। Login চাইলে GitHub এ Google দিয়ে ঢোকো।</li>
+<li>Expiration এ 60 days দাও, একদম নিচে সবুজ <b>Generate token</b> চাপো।</li>
+<li>যে code আসবে সেটা copy করে নিচে বসাও। Code টা কাউকে দিও না।</li></ol>
+<label for="key">Admin code</label><br><input id="key" type="password" autocomplete="off"> <button id="go">ঢোকো</button><p id="smsg" role="status"></p></div>
+<div id="on" hidden><b>সবাইকে এই link দাও</b><p id="live"></p><button id="copy">Link copy করো</button> <button id="out">Logout</button></div>
+</div></div>
+<main id="app"></main>
+<script id="results" type="application/json">{"updated":"2027-01-01T09:28:00.000Z","r":{"1-2":[2,2]}}</script>
+<script id="code">
+{
+// Results: results.json beside this page, copy above as a fallback. Key "matchday-row" (both from 1), value [left goals, right goals].
+const FIX=`2027-01-01|Superman__21:Ziad-33,Arifeenayan:Gachtola Express,Jason_Lucia:Feni Express,TERMINATOR:TDOXFIGHTER,TdoxViper:Sun_Hashira,adnan_maximum:Bhola Express
+2027-01-03|Gachtola Express:Superman__21,Feni Express:Ziad-33,TDOXFIGHTER:Arifeenayan,Sun_Hashira:Jason_Lucia,Bhola Express:TERMINATOR,adnan_maximum:TdoxViper
+2027-01-03|Superman__21:Feni Express,Gachtola Express:TDOXFIGHTER,Ziad-33:Sun_Hashira,Arifeenayan:Bhola Express,Jason_Lucia:adnan_maximum,TERMINATOR:TdoxViper
+2027-01-04|TDOXFIGHTER:Superman__21,Sun_Hashira:Feni Express,Bhola Express:Gachtola Express,adnan_maximum:Ziad-33,TdoxViper:Arifeenayan,TERMINATOR:Jason_Lucia
+2027-01-05|Superman__21:Sun_Hashira,TDOXFIGHTER:Bhola Express,Feni Express:adnan_maximum,Gachtola Express:TdoxViper,Ziad-33:TERMINATOR,Arifeenayan:Jason_Lucia
+2027-01-06|Bhola Express:Superman__21,adnan_maximum:Sun_Hashira,TdoxViper:TDOXFIGHTER,TERMINATOR:Feni Express,Jason_Lucia:Gachtola Express,Arifeenayan:Ziad-33
+2027-01-10|Superman__21:adnan_maximum,Bhola Express:TdoxViper,Sun_Hashira:TERMINATOR,TDOXFIGHTER:Jason_Lucia,Feni Express:Arifeenayan,Gachtola Express:Ziad-33
+2027-01-10|TdoxViper:Superman__21,TERMINATOR:adnan_maximum,Jason_Lucia:Bhola Express,Arifeenayan:Sun_Hashira,Ziad-33:TDOXFIGHTER,Gachtola Express:Feni Express
+2027-01-11|Superman__21:TERMINATOR,TdoxViper:Jason_Lucia,adnan_maximum:Arifeenayan,Bhola Express:Ziad-33,Sun_Hashira:Gachtola Express,TDOXFIGHTER:Feni Express
+2027-01-12|Jason_Lucia:Superman__21,Arifeenayan:TERMINATOR,Ziad-33:TdoxViper,Gachtola Express:adnan_maximum,Feni Express:Bhola Express,TDOXFIGHTER:Sun_Hashira
+2027-01-13|Superman__21:Arifeenayan,Jason_Lucia:Ziad-33,TERMINATOR:Gachtola Express,TdoxViper:Feni Express,adnan_maximum:TDOXFIGHTER,Bhola Express:Sun_Hashira
+2027-01-17|Ziad-33:Superman__21,Gachtola Express:Arifeenayan,Feni Express:Jason_Lucia,TDOXFIGHTER:TERMINATOR,Sun_Hashira:TdoxViper,Bhola Express:adnan_maximum
+2027-01-17|Superman__21:Gachtola Express,Ziad-33:Feni Express,Arifeenayan:TDOXFIGHTER,Jason_Lucia:Sun_Hashira,TERMINATOR:Bhola Express,TdoxViper:adnan_maximum
+2027-01-18|Feni Express:Superman__21,TDOXFIGHTER:Gachtola Express,Sun_Hashira:Ziad-33,Bhola Express:Arifeenayan,adnan_maximum:Jason_Lucia,TdoxViper:TERMINATOR
+2027-01-19|Superman__21:TDOXFIGHTER,Feni Express:Sun_Hashira,Gachtola Express:Bhola Express,Ziad-33:adnan_maximum,Arifeenayan:TdoxViper,Jason_Lucia:TERMINATOR
+2027-01-20|Sun_Hashira:Superman__21,Bhola Express:TDOXFIGHTER,adnan_maximum:Feni Express,TdoxViper:Gachtola Express,TERMINATOR:Ziad-33,Jason_Lucia:Arifeenayan
+2027-01-24|Superman__21:Bhola Express,Sun_Hashira:adnan_maximum,TDOXFIGHTER:TdoxViper,Feni Express:TERMINATOR,Gachtola Express:Jason_Lucia,Ziad-33:Arifeenayan
+2027-01-24|adnan_maximum:Superman__21,TdoxViper:Bhola Express,TERMINATOR:Sun_Hashira,Jason_Lucia:TDOXFIGHTER,Arifeenayan:Feni Express,Ziad-33:Gachtola Express
+2027-01-25|Superman__21:TdoxViper,adnan_maximum:TERMINATOR,Bhola Express:Jason_Lucia,Sun_Hashira:Arifeenayan,TDOXFIGHTER:Ziad-33,Feni Express:Gachtola Express
+2027-01-26|TERMINATOR:Superman__21,Jason_Lucia:TdoxViper,Arifeenayan:adnan_maximum,Ziad-33:Bhola Express,Gachtola Express:Sun_Hashira,Feni Express:TDOXFIGHTER
+2027-01-26|Superman__21:Jason_Lucia,TERMINATOR:Arifeenayan,TdoxViper:Ziad-33,adnan_maximum:Gachtola Express,Bhola Express:Feni Express,Sun_Hashira:TDOXFIGHTER
+2027-01-27|Arifeenayan:Superman__21,Ziad-33:Jason_Lucia,Gachtola Express:TERMINATOR,Feni Express:TdoxViper,TDOXFIGHTER:adnan_maximum,Sun_Hashira:Bhola Express`;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=FIX.split('\n').map((l,i)=>{const [d,g]=l.split('|');const [y,mo,da]=d.split('-').map(Number);
+  return{n:i+1,key:d,date:new Date(y,mo-1,da),m:g.split(',').map((x,j)=>{const [a,b]=x.split(':');return{id:(i+1)+'-'+(j+1),a,b}})}});
+const names=[...new Set(D.flatMap(d=>d.m.flatMap(m=>[m.a,m.b])))].sort((a,b)=>a.toLowerCase()<b.toLowerCase()?-1:1);
+let saved=JSON.parse($('results').textContent),R=saved.r;
+// Edits are kept beside the scores: t = texts, n = player names, d = matchday dates.
+const TXT={title:'DOMINATORS',sub:'eFootball league, January 2027',matches:'Matches',table:'Points table',all:'All fixtures',md:'Matchday',mdShort:'MD',vs:'vs',today:'Today',upcoming:'Upcoming',awaited:'Results awaited',finished:'Finished',partly:'of 6 played',played:'of 132 matches played',updated:'Updated',cols:'Player, P, W, D, L, GF, GA, GD, Pts',note:'P played, W won, D drawn, L lost, GF goals for, GA goals against, GD goal difference. Level on points: goal difference, then goals scored.',show:'Show',everyone:'All players',rulesT:'League rules',rules:'Match time 7 min\n90 min only\nNo extra time\nNo penalties\nWin 3 points\nDraw 1 point\nThursdays: no matches\n30 and 31 Jan: rest'};
+const tx=k=>saved.t?.[k]||TXT[k],nm=n=>saved.n?.[n]||n,dk=d=>saved.d?.[d.n]||d.key,dd=d=>{const [y,m,x]=dk(d).split('-').map(Number);return new Date(y,m-1,x)};
+const texts=()=>{for(const e of document.querySelectorAll('[data-t]'))e.textContent=tx(e.dataset.t);
+  $('cols').innerHTML=tx('cols').split(',').slice(0,9).map(c=>`<th>${esc(c.trim())}</th>`).join('');
+  $('rules').innerHTML=tx('rules').split('\n').filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join('');
+  $('who').innerHTML=`<option value="">${esc(tx('everyone'))}</option>`+names.map(n=>`<option value="${esc(n)}">${esc(nm(n))}</option>`).join('');$('who').value=who};
+const av=n=>{const p=saved.p?.[n];return /^img\/[\w-]+\.jpg$/.test(p)?`<img class="av" src="https://dominators-efootball.pages.dev/${p}" alt="">`:`<span class="av" aria-hidden="true">${esc([...nm(n)][0].toUpperCase())}</span>`};
+const redraw=()=>{const x=$('days').scrollLeft;texts();drawDays();$('days').scrollLeft=x;drawBoard();drawTable();drawList()};
+const day=(d,o)=>d.toLocaleDateString('en-GB',o);
+const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+let cur=(D.find(d=>dk(d)>=today)||D[D.length-1]).n,edit=false,draft={},who='',busy=false;
+
+$('app').innerHTML=`<section id="matches"><div class="in"><div id="days" role="group" aria-label="Choose a matchday"></div><div class="head"><div><h2 id="mdt"></h2><p id="mdd"></p></div><span id="tag" class="tag"></span></div><div id="board"></div></div></section>
+<section id="table"><div class="in"><h2 data-t="table"></h2><p id="prog"></p><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table><small data-t="note"></small></div></section>
+<section id="all"><div class="in"><div class="head"><h2 data-t="all"></h2><label><span data-t="show"></span> <select id="who"></select></label></div><div id="list"></div></div></section>
+<section id="texts"><div class="in"><h2>নাম আর লেখা বদলাও</h2><p>বদলে নিচে Save দাও। ঘর খালি করলে আগের লেখা ফিরে আসবে।</p><h3>Player এর নাম</h3><div id="fn" class="f"></div><h3>Matchday এর তারিখ</h3><div id="fd" class="f"></div><h3>বাকি সব লেখা</h3><div id="ft" class="f"></div></div></section>
+<footer><div class="in"><b data-t="rulesT"></b><ul id="rules"></ul></div></footer>
+<div id="bar"><span id="msg" role="status"></span><button id="save">Save results</button></div>`;
+
+const row=(m,ed,pic)=>{const s=R[m.id],w=s?Math.sign(s[0]-s[1]):0,v=draft[m.id]||s||['',''];
+  return `<div class="m"><span class="${w>0?'win':''}"><span>${esc(nm(m.a))}</span>${pic?av(m.a):''}</span>${ed?`<span class="ed">${[0,1].map(k=>`<input id="g${m.id}-${k}" data-id="${m.id}" data-k="${k}" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Goals, ${esc(nm(k?m.b:m.a))}" value="${esc(v[k])}">`).join('')}</span>`:`<span class="sc ${s?'done':''}">${s?Number(s[0])+' - '+Number(s[1]):esc(tx('vs'))}</span>`}<span class="${w<0?'win':''}">${pic?av(m.b):''}<span>${esc(nm(m.b))}</span></span></div>`};
+const drawDays=()=>{$('days').innerHTML=D.map(d=>`<button data-n="${d.n}" class="${d.m.every(m=>R[m.id])?'full':''}" aria-pressed="${d.n===cur}" aria-label="${esc(tx('md'))} ${d.n}, ${day(dd(d),{weekday:'long',day:'numeric',month:'long'})}"><b>${esc(tx('mdShort'))} ${d.n}</b><span>${day(dd(d),{weekday:'short',day:'numeric'})}</span></button>`).join('')};
+const drawBoard=()=>{const d=D[cur-1],done=d.m.filter(m=>R[m.id]).length;
+  $('mdt').textContent=tx('md')+' '+d.n;$('mdd').textContent=day(dd(d),{weekday:'long',day:'numeric',month:'long'});
+  $('tag').textContent=done===6?tx('finished'):dk(d)===today?tx('today'):done?done+' '+tx('partly'):dk(d)<today?tx('awaited'):tx('upcoming');
+  $('board').innerHTML=d.m.map(m=>row(m,edit,true)).join('')};
+const drawTable=()=>{const T=Object.fromEntries(names.map(n=>[n,{n,p:0,w:0,d:0,l:0,f:0,a:0}]));let c=0;
+  for(const d of D)for(const m of d.m){const s=R[m.id];if(!s)continue;c++;
+    for(const [n,x,y] of [[m.a,s[0],s[1]],[m.b,s[1],s[0]]]){const t=T[n];t.p++;t.f+=x;t.a+=y;x>y?t.w++:x<y?t.l++:t.d++}}
+  const pts=t=>t.w*3+t.d;
+  $('rows').innerHTML=Object.values(T).sort((x,y)=>pts(y)-pts(x)||(y.f-y.a)-(x.f-x.a)||y.f-x.f||(nm(x.n).toLowerCase()<nm(y.n).toLowerCase()?-1:1)).map((t,i)=>{const g=t.f-t.a;return `<tr><td><i>${i+1}</i>${av(t.n)}${esc(nm(t.n))}</td>${[t.p,t.w,t.d,t.l,t.f,t.a,g>0?'+'+g:g,pts(t)].map(v=>`<td>${v}</td>`).join('')}</tr>`}).join('');
+  $('prog').textContent=c+' '+tx('played')+(saved.updated?'. '+tx('updated')+' '+new Date(saved.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}):'')};
+const drawList=()=>{$('list').innerHTML=D.map(d=>{const ms=d.m.filter(m=>!who||m.a===who||m.b===who);return `<div><h3>${esc(tx('md'))} ${d.n}, ${day(dd(d),{weekday:'short',day:'numeric',month:'short'})}</h3><div>${ms.map(m=>row(m)).join('')}</div></div>`}).join('')};
+const showDay=()=>{const b=$('days').querySelector('[aria-pressed=true]');$('days').scrollLeft=b.offsetLeft-$('days').offsetLeft-16};
+$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.n;for(const x of $('days').children)x.setAttribute('aria-pressed',x===b);drawBoard()};
+$('who').onchange=e=>{who=e.target.value;drawList()};
+redraw();showDay();
+const KEY='dominators-github',base='/repos/shihabwww97-sys/dominators-league',LIVE='https://dominators-efootball.pages.dev/';
+const ls={get(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}},set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}};
+let token=ls.get(),ok=false;
+const gh=async(path,method='GET',body)=>{const q=await fetch('https://api.github.com'+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
+  if(!q.ok){const e=new Error('GitHub '+q.status);e.status=q.status;throw e}return q.status===204?null:q.json()};
+const enc=t=>{let b='';for(const c of new TextEncoder().encode(t))b+=String.fromCharCode(c);return btoa(b)};
+const dec=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const put=(file,text,sha)=>gh(base+'/contents/'+file,'PUT',{message:'Update '+file,content:enc(text),...(sha?{sha}:{})});
+const why=e=>e.status===401?'Code টা ভুল বা মেয়াদ শেষ। নতুন code বানিয়ে বসাও।':e.status===403?'এই code এ অনুমতি নেই। উপরের link এ চেপে নতুন code বানাও।':e.status===409?'একটু পরে আবার Save দাও।':e.status?'সমস্যা হয়েছে ('+e.message+'), আবার চেষ্টা করো।':'Internet দেখে আবার চেষ্টা করো।';
+const connect=async()=>{const q=await gh(base);if(!q.permissions?.push){const e=new Error('');e.status=403;throw e}
+  const f=await gh(base+'/contents/results.json');saved=JSON.parse(dec(f.content));R=saved.r;redraw();fill();
+  ok=true;$('live').textContent=LIVE;document.body.classList.remove('locked');$('off').hidden=true;$('on').hidden=false;showDay();$('msg').textContent='Score বা লেখা বদলে Save দাও।'};
+const LAB={title:'বড় নাম',sub:'নামের নিচের লেখা',matches:'Button: Matches',table:'Points table',all:'All fixtures',md:'Matchday',mdShort:'MD (ছোট)',vs:'vs',today:'Today',upcoming:'Upcoming',awaited:'Results awaited',finished:'Finished',partly:'of 6 played',played:'of 132 matches played',updated:'Updated',cols:'Table এর উপরের নাম (comma দিয়ে)',note:'Table এর নিচের লেখা',show:'Show',everyone:'All players',rulesT:'Rules এর title',rules:'Rules (এক লাইনে একটা)'};
+const fld=(id,l,v,type)=>`<label>${esc(l)}${type==='area'?`<textarea id="${id}" rows="5">${esc(v)}</textarea>`:`<input id="${id}" type="${type||'text'}" autocomplete="off" value="${esc(v)}">`}</label>`;
+const fill=()=>{$('fn').innerHTML=names.map((n,i)=>fld('n'+i,n,nm(n))).join('');
+  $('fd').innerHTML=D.map(d=>fld('d'+d.n,'Matchday '+d.n,dk(d),'date')).join('');
+  $('ft').innerHTML=Object.keys(TXT).map(k=>fld('t-'+k,LAB[k],tx(k),k==='rules'||k==='note'?'area':'')).join('')};
+const edits=()=>{const o={n:{},d:{},t:{}};let c=0;
+  const put1=(g,k,v,def,now)=>{v=v.trim();if(v!==now){o[g][k]=v===def?'':v;c++}};
+  names.forEach((n,i)=>put1('n',n,$('n'+i).value,n,nm(n)));
+  D.forEach(d=>put1('d',d.n,$('d'+d.n).value,d.key,dk(d)));
+  for(const k in TXT)put1('t',k,$('t-'+k).value,TXT[k],tx(k));return c?o:null};
+const start=async()=>{$('go').disabled=true;$('smsg').textContent='ঢুকছে...';try{await connect();ls.set(token);$('key').value='';$('smsg').textContent=''}catch(e){$('smsg').textContent=why(e);ok=false}$('go').disabled=false};
+$('go').onclick=()=>{token=$('key').value.trim();if(token)start();else $('smsg').textContent='আগে code বসাও।'};
+$('out').onclick=()=>{ls.set('');token='';ok=false;document.body.classList.add('locked');$('on').hidden=true;$('off').hidden=false;$('msg').textContent='আগে Save চালু করো।'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('live').textContent);$('copy').textContent='Copy হয়েছে'}catch(e){getSelection().selectAllChildren($('live'))}};
+$('board').oninput=e=>{const t=e.target;t.value=t.value.replace(/\D/g,'');const id=t.dataset.id;draft[id]=[0,1].map(k=>$('g'+id+'-'+k).value)};
+$('save').onclick=async()=>{if(busy)return;if(!ok){$('msg').textContent='আগে উপরে Save চালু করো।';return}
+  for(const [id,[a,b]] of Object.entries(draft))if((a==='')!==(b==='')){$('msg').textContent='Matchday '+id.split('-')[0]+': দুইজনের score ই লেখো।';return}
+  const ed=edits();if(!Object.keys(draft).length&&!ed){$('msg').textContent='নতুন কিছু বদলাওনি।';return}
+  busy=true;$('save').disabled=true;$('msg').textContent='Save হচ্ছে...';
+  const sent={...draft};
+  try{const f=await gh(base+'/contents/results.json'),j=JSON.parse(dec(f.content));
+    for(const [id,[a,b]] of Object.entries(sent))if(a==='')delete j.r[id];else j.r[id]=[+a,+b];
+    if(ed)for(const g of ['n','d','t']){j[g]={...j[g]};for(const [k,v] of Object.entries(ed[g]))if(v)j[g][k]=v;else delete j[g][k]}
+    j.updated=new Date().toISOString();await put('results.json',JSON.stringify(j),f.sha);
+    saved=j;R=j.r;for(const id in sent)if(draft[id]===sent[id])delete draft[id];redraw();fill();$('msg').textContent='Save হয়েছে। ১-২ মিনিটে সবার link এ আসবে।'}
+  catch(e){$('msg').textContent=why(e)}
+  busy=false;$('save').disabled=false};
+edit=true;drawBoard();fill();$('msg').textContent='আগে উপরে Save চালু করো।';if(token)start();
+}
+</script>
+</body>
+</html>
