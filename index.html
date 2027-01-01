@@ -69,6 +69,11 @@ footer{background:#10052a;padding-block:26px 110px}
 #bar[hidden]{display:none}
 @media(max-width:600px){.m{font-size:16px;padding:8px;gap:8px}.sc{min-width:52px;padding:4px 6px}.ed{gap:4px}.ed input{width:44px}#top a{padding:10px 11px}#top nav{gap:6px}th,td{letter-spacing:-.01em}#top svg{height:130px;right:-34px}table{font-size:15px}th{font-size:13px}th,td{padding:9px 2px}td:first-child i{width:1.35em}td:last-child{font-size:18px}.in{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#board .m>span:not(.sc,.ed){display:flex;align-items:center;gap:12px}
+#board .m>:first-child{justify-content:flex-end}
+.av{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--pink);color:#fff;font-weight:700;font-size:18px;border:2px solid var(--sun)}
+#table .av{width:34px;height:34px;font-size:16px;border-color:var(--dark);vertical-align:middle;margin-right:8px}
+@media(max-width:600px){#board .m>span:not(.sc,.ed){flex-direction:column;gap:4px;text-align:center}#board .m>span:first-child:not(.sc,.ed){flex-direction:column-reverse}#table .av{width:24px;height:24px;font-size:13px;border-width:1px;margin-right:5px}}
 </style>
 </head>
 <body>
@@ -118,6 +123,7 @@ const texts=()=>{for(const e of document.querySelectorAll('[data-t]'))e.textCont
   $('cols').innerHTML=tx('cols').split(',').slice(0,9).map(c=>`<th>${esc(c.trim())}</th>`).join('');
   $('rules').innerHTML=tx('rules').split('\n').filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join('');
   $('who').innerHTML=`<option value="">${esc(tx('everyone'))}</option>`+names.map(n=>`<option value="${esc(n)}">${esc(nm(n))}</option>`).join('');$('who').value=who};
+const av=n=>{const p=saved.p?.[n];return /^img\/[\w-]+\.jpg$/.test(p)?`<img class="av" src="${p}" alt="">`:`<span class="av" aria-hidden="true">${esc([...nm(n)][0].toUpperCase())}</span>`};
 const redraw=()=>{const x=$('days').scrollLeft;texts();drawDays();$('days').scrollLeft=x;drawBoard();drawTable();drawList()};
 const day=(d,o)=>d.toLocaleDateString('en-GB',o);
 const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
@@ -129,18 +135,18 @@ $('app').innerHTML=`<section id="matches"><div class="in"><div id="days" role="g
 <footer><div class="in"><b data-t="rulesT"></b><ul id="rules"></ul></div></footer>
 `;
 
-const row=(m,ed)=>{const s=R[m.id],w=s?Math.sign(s[0]-s[1]):0,v=draft[m.id]||s||['',''];
-  return `<div class="m"><span class="${w>0?'win':''}">${esc(nm(m.a))}</span>${ed?`<span class="ed">${[0,1].map(k=>`<input id="g${m.id}-${k}" data-id="${m.id}" data-k="${k}" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Goals, ${esc(nm(k?m.b:m.a))}" value="${esc(v[k])}">`).join('')}</span>`:`<span class="sc ${s?'done':''}">${s?Number(s[0])+' - '+Number(s[1]):esc(tx('vs'))}</span>`}<span class="${w<0?'win':''}">${esc(nm(m.b))}</span></div>`};
+const row=(m,ed,pic)=>{const s=R[m.id],w=s?Math.sign(s[0]-s[1]):0,v=draft[m.id]||s||['',''];
+  return `<div class="m"><span class="${w>0?'win':''}"><span>${esc(nm(m.a))}</span>${pic?av(m.a):''}</span>${ed?`<span class="ed">${[0,1].map(k=>`<input id="g${m.id}-${k}" data-id="${m.id}" data-k="${k}" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Goals, ${esc(nm(k?m.b:m.a))}" value="${esc(v[k])}">`).join('')}</span>`:`<span class="sc ${s?'done':''}">${s?Number(s[0])+' - '+Number(s[1]):esc(tx('vs'))}</span>`}<span class="${w<0?'win':''}">${pic?av(m.b):''}<span>${esc(nm(m.b))}</span></span></div>`};
 const drawDays=()=>{$('days').innerHTML=D.map(d=>`<button data-n="${d.n}" class="${d.m.every(m=>R[m.id])?'full':''}" aria-pressed="${d.n===cur}" aria-label="${esc(tx('md'))} ${d.n}, ${day(dd(d),{weekday:'long',day:'numeric',month:'long'})}"><b>${esc(tx('mdShort'))} ${d.n}</b><span>${day(dd(d),{weekday:'short',day:'numeric'})}</span></button>`).join('')};
 const drawBoard=()=>{const d=D[cur-1],done=d.m.filter(m=>R[m.id]).length;
   $('mdt').textContent=tx('md')+' '+d.n;$('mdd').textContent=day(dd(d),{weekday:'long',day:'numeric',month:'long'});
   $('tag').textContent=done===6?tx('finished'):dk(d)===today?tx('today'):done?done+' '+tx('partly'):dk(d)<today?tx('awaited'):tx('upcoming');
-  $('board').innerHTML=d.m.map(m=>row(m,edit)).join('')};
+  $('board').innerHTML=d.m.map(m=>row(m,edit,true)).join('')};
 const drawTable=()=>{const T=Object.fromEntries(names.map(n=>[n,{n,p:0,w:0,d:0,l:0,f:0,a:0}]));let c=0;
   for(const d of D)for(const m of d.m){const s=R[m.id];if(!s)continue;c++;
     for(const [n,x,y] of [[m.a,s[0],s[1]],[m.b,s[1],s[0]]]){const t=T[n];t.p++;t.f+=x;t.a+=y;x>y?t.w++:x<y?t.l++:t.d++}}
   const pts=t=>t.w*3+t.d;
-  $('rows').innerHTML=Object.values(T).sort((x,y)=>pts(y)-pts(x)||(y.f-y.a)-(x.f-x.a)||y.f-x.f||(nm(x.n).toLowerCase()<nm(y.n).toLowerCase()?-1:1)).map((t,i)=>{const g=t.f-t.a;return `<tr><td><i>${i+1}</i>${esc(nm(t.n))}</td>${[t.p,t.w,t.d,t.l,t.f,t.a,g>0?'+'+g:g,pts(t)].map(v=>`<td>${v}</td>`).join('')}</tr>`}).join('');
+  $('rows').innerHTML=Object.values(T).sort((x,y)=>pts(y)-pts(x)||(y.f-y.a)-(x.f-x.a)||y.f-x.f||(nm(x.n).toLowerCase()<nm(y.n).toLowerCase()?-1:1)).map((t,i)=>{const g=t.f-t.a;return `<tr><td><i>${i+1}</i>${av(t.n)}${esc(nm(t.n))}</td>${[t.p,t.w,t.d,t.l,t.f,t.a,g>0?'+'+g:g,pts(t)].map(v=>`<td>${v}</td>`).join('')}</tr>`}).join('');
   $('prog').textContent=c+' '+tx('played')+(saved.updated?'. '+tx('updated')+' '+new Date(saved.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}):'')};
 const drawList=()=>{$('list').innerHTML=D.map(d=>{const ms=d.m.filter(m=>!who||m.a===who||m.b===who);return `<div><h3>${esc(tx('md'))} ${d.n}, ${day(dd(d),{weekday:'short',day:'numeric',month:'short'})}</h3><div>${ms.map(m=>row(m)).join('')}</div></div>`}).join('')};
 const showDay=()=>{const b=$('days').querySelector('[aria-pressed=true]');$('days').scrollLeft=b.offsetLeft-$('days').offsetLeft-16};
