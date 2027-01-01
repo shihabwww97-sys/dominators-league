@@ -8,13 +8,13 @@
 <meta property="og:description" content="Fixtures, results and points table">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@500;600;700&family=Hind+Siliguri:wght@500;700&display=swap">
 <style id="css">
 :root{--bg:#190a3c;--panel:#26125a;--line:#45308a;--ink:#fff;--soft:#cabdf0;--sun:#ffd21f;--pink:#f01f83;--dark:#190a3c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
-h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Barlow Semi Condensed","Hind Siliguri","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,"Hind Siliguri",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0}
 h2{font-size:clamp(30px,5vw,42px)}
 p{margin:0}
 .in{max-width:1080px;margin:auto;padding-inline:16px}
@@ -61,8 +61,11 @@ select{background:var(--panel);border:2px solid var(--line);border-radius:8px;mi
 #list h3{margin:0 0 6px;font-size:18px;color:var(--sun)}
 #list .m{font-size:16px;min-height:42px;padding:5px 8px}
 #list .sc{min-width:54px;padding:1px 6px}
-footer{background:#10052a;padding-block:26px 110px}
-#rules{display:flex;flex-wrap:wrap;gap:6px 22px;padding:0;margin:10px 0 18px;list-style:none;font-weight:600}
+footer{background:#10052a;padding-block:28px 40px}
+#rulebox h2{font-weight:700}
+#rules{list-style:none;margin:16px 0 0;padding:20px;background:#fff;color:var(--dark);border-radius:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px 32px;font-size:18px;line-height:1.5}
+#rules li{position:relative;padding-left:24px}
+#rules li::before{content:"";position:absolute;left:2px;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--pink)}
 #admin,#bar button{border:0;border-radius:8px;min-height:46px;padding:0 18px;font-weight:700;background:var(--sun);color:var(--dark)}
 #bar{position:fixed;inset:auto 0 0;background:#fff;color:var(--dark);padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:5}
 #bar #cancel{background:#e5dff5}
@@ -129,7 +132,7 @@ const D=FIX.split('\n').map((l,i)=>{const [d,g]=l.split('|');const [y,mo,da]=d.s
 const names=[...new Set(D.flatMap(d=>d.m.flatMap(m=>[m.a,m.b])))].sort((a,b)=>a.toLowerCase()<b.toLowerCase()?-1:1);
 let saved=JSON.parse($('results').textContent),R=saved.r;
 // Edits are kept beside the scores: t = texts, n = player names, d = matchday dates.
-const TXT={title:'DOMINATORS',sub:'eFootball league, January 2027',matches:'Matches',table:'Points table',all:'All fixtures',goals:'Total goals',goalsAll:'goals scored so far',md:'Matchday',mdShort:'MD',vs:'vs',today:'Today',upcoming:'Upcoming',awaited:'Results awaited',finished:'Finished',partly:'of 6 played',played:'of 132 matches played',updated:'Updated',cols:'Player, P, W, D, L, GF, GA, GD, Pts',note:'P played, W won, D drawn, L lost, GF goals for, GA goals against, GD goal difference. Level on points: goal difference, then goals scored.',show:'Show',everyone:'All players',rulesT:'League rules',rules:'Match time 7 min\n90 min only\nNo extra time\nNo penalties\nWin 3 points\nDraw 1 point\nThursdays: no matches\n30 and 31 Jan: rest'};
+const TXT={title:'DOMINATORS',sub:'eFootball league, January 2027',matches:'Matches',table:'Points table',all:'All fixtures',goals:'Total goals',goalsAll:'goals scored so far',md:'Matchday',mdShort:'MD',vs:'vs',today:'Today',upcoming:'Upcoming',awaited:'Results awaited',finished:'Finished',partly:'of 6 played',played:'of 132 matches played',updated:'Updated',cols:'Player, P, W, D, L, GF, GA, GD, Pts',note:'P played, W won, D drawn, L lost, GF goals for, GA goals against, GD goal difference. Level on points: goal difference, then goals scored.',show:'Show',everyone:'All players',rulesT:'নিয়মাবলি',rules:'সব রেগুলার ম্যাচ হবে ৭ মিনিটের। শুধু চ্যাম্পিয়নশিপের নকআউট ম্যাচ হবে ৮ মিনিটের।\nগ্রুপ স্টেজ ও লিগের ম্যাচে কোনো এক্সট্রা টাইম বা টাইব্রেকার থাকবে না।\nযেদিনের খেলা, সেদিনই খেলতে হবে। কেউ অ্যাক্টিভ না থাকলে তার প্রতিপক্ষকে ৩-০ গোলে জয়ী করা হবে।\nদুজনই ইনঅ্যাক্টিভ থাকলে কেউ পয়েন্ট পাবে না।\nজিতলে ৩ পয়েন্ট, ড্র করলে ১ পয়েন্ট।\nবৃহস্পতিবার কোনো ম্যাচ নেই। ৩০ ও ৩১ জানুয়ারি বিশ্রাম।'};
 const tx=k=>saved.t?.[k]||TXT[k],nm=n=>saved.n?.[n]||n,dk=d=>saved.d?.[d.n]||d.key,dd=d=>{const [y,m,x]=dk(d).split('-').map(Number);return new Date(y,m-1,x)};
 const texts=()=>{for(const e of document.querySelectorAll('[data-t]'))e.textContent=tx(e.dataset.t);
   $('cols').innerHTML=tx('cols').split(',').slice(0,9).map(c=>`<th>${esc(c.trim())}</th>`).join('');
@@ -145,7 +148,7 @@ $('app').innerHTML=`<section id="matches"><div class="in"><div id="days" role="g
 <section id="table"><div class="in"><h2 data-t="table"></h2><p id="prog"></p><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table><small data-t="note"></small></div></section>
 <section id="goals"><div class="in"><h2 data-t="goals"></h2><p id="gsum"></p><ol id="glist"></ol></div></section>
 <section id="all"><div class="in"><div class="head"><h2 data-t="all"></h2><label><span data-t="show"></span> <select id="who"></select></label></div><div id="list"></div></div></section>
-<footer><div class="in"><b data-t="rulesT"></b><ul id="rules"></ul></div></footer>
+<footer id="rulebox"><div class="in"><h2 data-t="rulesT"></h2><ul id="rules"></ul></div></footer>
 `;
 
 const row=(m,ed,pic)=>{const s=R[m.id],w=s?Math.sign(s[0]-s[1]):0,v=draft[m.id]||s||['',''];
