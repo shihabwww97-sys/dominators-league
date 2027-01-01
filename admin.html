@@ -78,6 +78,14 @@ footer{background:#10052a;padding-block:26px 110px}
 #list .av{width:28px;height:28px;font-size:13px;border-width:1px}
 #table .av{width:34px;height:34px;font-size:16px;border-color:var(--dark);vertical-align:middle;margin-right:8px}
 @media(max-width:600px){#list .m{font-size:14px;gap:5px}#list .m>span:not(.sc){gap:5px}#list .av{width:26px;height:26px}#board .m>span:not(.sc,.ed){flex-direction:column;gap:4px;text-align:center}#board .m>span:first-child:not(.sc,.ed){flex-direction:column-reverse}#table .av{width:24px;height:24px;font-size:13px;border-width:1px;margin-right:5px}}
+#goals{background:var(--pink)}
+#glist{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+#glist li{display:grid;grid-template-columns:auto minmax(0,10.5em) minmax(0,1fr) 1.6em;gap:10px;align-items:center;font-weight:700}
+#glist .av{width:34px;height:34px;font-size:15px;background:var(--dark)}
+.gn{overflow-wrap:anywhere;line-height:1.15}
+.gb{height:18px;border-radius:9px;background:#c4116a;overflow:hidden}.gb i{display:block;height:100%;border-radius:9px;background:var(--sun)}
+#glist b{font-size:22px;text-align:right}
+@media(max-width:600px){#glist li{grid-template-columns:auto minmax(0,8.2em) minmax(0,1fr) 1.4em;gap:8px;font-size:16px}#glist .av{width:30px;height:30px}}
 #setup{background:#fff;color:var(--dark);padding-block:22px}#setup h2{margin-bottom:8px}#setup ol{margin:0 0 14px;padding-left:1.3em}#setup li{margin:8px 0}#setup a{color:#b80058;font-weight:700}#setup input{background:#fff;color:var(--dark);width:min(100%,420px);height:46px;border:2px solid var(--dark);border-radius:8px;padding:0 12px;font-size:16px}#setup button{border:0;border-radius:8px;min-height:46px;padding:0 18px;font-weight:700;background:var(--sun);color:var(--dark);margin-top:8px}#texts h3{margin:24px 0 8px;color:var(--sun)}.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}.f label{font-size:15px;color:var(--soft)}.f input,.f textarea{display:block;width:100%;min-height:44px;font:inherit;font-size:16px;background:#fff;color:var(--dark);border:0;border-radius:8px;padding:8px 10px;margin-top:3px;color-scheme:light}#live{overflow-wrap:anywhere}[hidden],.locked #app,.locked #bar,.locked #top nav{display:none!important}
 </style>
 </head>
@@ -86,7 +94,7 @@ footer{background:#10052a;padding-block:26px 110px}
 <svg viewBox="0 0 220 200" aria-hidden="true"><circle cx="120" cy="134" r="64" fill="#fff"/><path d="M120 198a64 64 0 0 0 52-101c4 50-30 84-92 87a64 64 0 0 0 40 14z" fill="#dccdf5"/><path d="M120 108l24 17-9 28h-30l-9-28zM120 70l20 3-20 14-20-14zM181 116l3 22-18-7 2-24zM59 116l13-9 2 24-18 7zM150 191l-16 5 3-22 22-2zM90 191l-9-19 22 2 3 22z" fill="#190a3c"/><path d="M120 87v21M144 125l22-6M135 153l9 20M105 153l-9 20M96 125l-22-6" stroke="#190a3c" stroke-width="4"/><path d="M68 76L54 20l34 24 32-40 32 40 34-24-14 56q-52-16-104 0z" fill="#ffd21f"/><path d="M120 4l32 40 34-24-14 56q-24-8-52-8z" fill="#e8ae00"/></svg>
 <h1 data-t="title">DOMINATORS</h1>
 <p data-t="sub">eFootball league, January 2027</p>
-<nav><a href="#texts">নাম ও লেখা</a><a href="#matches" data-t="matches">Matches</a><a href="#table" data-t="table">Points table</a><a href="#all" data-t="all">All fixtures</a></nav>
+<nav><a href="#texts">নাম ও লেখা</a><a href="#matches" data-t="matches">Matches</a><a href="#table" data-t="table">Points table</a><a href="#goals" data-t="goals">Total goals</a><a href="#all" data-t="all">All fixtures</a></nav>
 </div></header>
 <div id="setup"><div class="in">
 <div id="off"><h2>Admin login</h2><p>শুধু admin ঢুকতে পারবে। Code একবার বসালে এই phone বা PC মনে রাখবে।</p><ol>
@@ -130,20 +138,21 @@ const D=FIX.split('\n').map((l,i)=>{const [d,g]=l.split('|');const [y,mo,da]=d.s
 const names=[...new Set(D.flatMap(d=>d.m.flatMap(m=>[m.a,m.b])))].sort((a,b)=>a.toLowerCase()<b.toLowerCase()?-1:1);
 let saved=JSON.parse($('results').textContent),R=saved.r;
 // Edits are kept beside the scores: t = texts, n = player names, d = matchday dates.
-const TXT={title:'DOMINATORS',sub:'eFootball league, January 2027',matches:'Matches',table:'Points table',all:'All fixtures',md:'Matchday',mdShort:'MD',vs:'vs',today:'Today',upcoming:'Upcoming',awaited:'Results awaited',finished:'Finished',partly:'of 6 played',played:'of 132 matches played',updated:'Updated',cols:'Player, P, W, D, L, GF, GA, GD, Pts',note:'P played, W won, D drawn, L lost, GF goals for, GA goals against, GD goal difference. Level on points: goal difference, then goals scored.',show:'Show',everyone:'All players',rulesT:'League rules',rules:'Match time 7 min\n90 min only\nNo extra time\nNo penalties\nWin 3 points\nDraw 1 point\nThursdays: no matches\n30 and 31 Jan: rest'};
+const TXT={title:'DOMINATORS',sub:'eFootball league, January 2027',matches:'Matches',table:'Points table',all:'All fixtures',goals:'Total goals',goalsAll:'goals scored so far',md:'Matchday',mdShort:'MD',vs:'vs',today:'Today',upcoming:'Upcoming',awaited:'Results awaited',finished:'Finished',partly:'of 6 played',played:'of 132 matches played',updated:'Updated',cols:'Player, P, W, D, L, GF, GA, GD, Pts',note:'P played, W won, D drawn, L lost, GF goals for, GA goals against, GD goal difference. Level on points: goal difference, then goals scored.',show:'Show',everyone:'All players',rulesT:'League rules',rules:'Match time 7 min\n90 min only\nNo extra time\nNo penalties\nWin 3 points\nDraw 1 point\nThursdays: no matches\n30 and 31 Jan: rest'};
 const tx=k=>saved.t?.[k]||TXT[k],nm=n=>saved.n?.[n]||n,dk=d=>saved.d?.[d.n]||d.key,dd=d=>{const [y,m,x]=dk(d).split('-').map(Number);return new Date(y,m-1,x)};
 const texts=()=>{for(const e of document.querySelectorAll('[data-t]'))e.textContent=tx(e.dataset.t);
   $('cols').innerHTML=tx('cols').split(',').slice(0,9).map(c=>`<th>${esc(c.trim())}</th>`).join('');
   $('rules').innerHTML=tx('rules').split('\n').filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join('');
   $('who').innerHTML=`<option value="">${esc(tx('everyone'))}</option>`+names.map(n=>`<option value="${esc(n)}">${esc(nm(n))}</option>`).join('');$('who').value=who};
 const av=n=>{const p=saved.p?.[n];return /^img\/[\w-]+\.jpg$/.test(p)?`<img class="av" src="https://dominators-efootball.pages.dev/${p}" alt="">`:`<span class="av" aria-hidden="true">${esc([...nm(n)][0].toUpperCase())}</span>`};
-const redraw=()=>{const x=$('days').scrollLeft;texts();drawDays();$('days').scrollLeft=x;drawBoard();drawTable();drawList()};
+const redraw=()=>{const x=$('days').scrollLeft;texts();drawDays();$('days').scrollLeft=x;drawBoard();drawTable();drawGoals();drawList()};
 const day=(d,o)=>d.toLocaleDateString('en-GB',o);
 const now=new Date(),today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
 let cur=(D.find(d=>dk(d)>=today)||D[D.length-1]).n,edit=false,draft={},who='',busy=false;
 
 $('app').innerHTML=`<section id="matches"><div class="in"><div id="days" role="group" aria-label="Choose a matchday"></div><div class="head"><div><h2 id="mdt"></h2><p id="mdd"></p></div><span id="tag" class="tag"></span></div><div id="board"></div></div></section>
 <section id="table"><div class="in"><h2 data-t="table"></h2><p id="prog"></p><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table><small data-t="note"></small></div></section>
+<section id="goals"><div class="in"><h2 data-t="goals"></h2><p id="gsum"></p><ol id="glist"></ol></div></section>
 <section id="all"><div class="in"><div class="head"><h2 data-t="all"></h2><label><span data-t="show"></span> <select id="who"></select></label></div><div id="list"></div></div></section>
 <section id="texts"><div class="in"><h2>নাম আর লেখা বদলাও</h2><p>বদলে নিচে Save দাও। ঘর খালি করলে আগের লেখা ফিরে আসবে।</p><h3>Player এর নাম</h3><div id="fn" class="f"></div><h3>Matchday এর তারিখ</h3><div id="fd" class="f"></div><h3>বাকি সব লেখা</h3><div id="ft" class="f"></div></div></section>
 <footer><div class="in"><b data-t="rulesT"></b><ul id="rules"></ul></div></footer>
@@ -162,6 +171,11 @@ const drawTable=()=>{const T=Object.fromEntries(names.map(n=>[n,{n,p:0,w:0,d:0,l
   const pts=t=>t.w*3+t.d;
   $('rows').innerHTML=Object.values(T).sort((x,y)=>pts(y)-pts(x)||(y.f-y.a)-(x.f-x.a)||y.f-x.f||(nm(x.n).toLowerCase()<nm(y.n).toLowerCase()?-1:1)).map((t,i)=>{const g=t.f-t.a;return `<tr><td><i>${i+1}</i>${av(t.n)}${esc(nm(t.n))}</td>${[t.p,t.w,t.d,t.l,t.f,t.a,g>0?'+'+g:g,pts(t)].map(v=>`<td>${v}</td>`).join('')}</tr>`}).join('');
   $('prog').textContent=c+' '+tx('played')+(saved.updated?'. '+tx('updated')+' '+new Date(saved.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}):'')};
+const drawGoals=()=>{const G=Object.fromEntries(names.map(n=>[n,0]));let sum=0;
+  for(const d of D)for(const m of d.m){const s=R[m.id];if(!s)continue;G[m.a]+=s[0];G[m.b]+=s[1];sum+=s[0]+s[1]}
+  const L=names.map(n=>[n,G[n]]).sort((x,y)=>y[1]-x[1]||(nm(x[0]).toLowerCase()<nm(y[0]).toLowerCase()?-1:1)),top=L[0][1]||1;
+  $('gsum').textContent=sum+' '+tx('goalsAll');
+  $('glist').innerHTML=L.map(([n,g])=>`<li>${av(n)}<span class="gn">${esc(nm(n))}</span><span class="gb"><i style="width:${g/top*100}%"></i></span><b>${Number(g)}</b></li>`).join('')};
 const drawList=()=>{$('list').innerHTML=D.map(d=>{const ms=d.m.filter(m=>!who||m.a===who||m.b===who);return `<div><h3>${esc(tx('md'))} ${d.n}, ${day(dd(d),{weekday:'short',day:'numeric',month:'short'})}</h3><div>${ms.map(m=>row(m,false,true)).join('')}</div></div>`}).join('')};
 const showDay=()=>{const b=$('days').querySelector('[aria-pressed=true]');$('days').scrollLeft=b.offsetLeft-$('days').offsetLeft-16};
 $('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.n;for(const x of $('days').children)x.setAttribute('aria-pressed',x===b);drawBoard()};
@@ -179,7 +193,7 @@ const why=e=>e.status===401?'Code টা ভুল বা মেয়াদ শ
 const connect=async()=>{const q=await gh(base);if(!q.permissions?.push){const e=new Error('');e.status=403;throw e}
   const f=await gh(base+'/contents/results.json');saved=JSON.parse(dec(f.content));R=saved.r;redraw();fill();
   ok=true;$('live').textContent=LIVE;document.body.classList.remove('locked');$('off').hidden=true;$('on').hidden=false;showDay();$('msg').textContent='Score বা লেখা বদলে Save দাও।'};
-const LAB={title:'বড় নাম',sub:'নামের নিচের লেখা',matches:'Button: Matches',table:'Points table',all:'All fixtures',md:'Matchday',mdShort:'MD (ছোট)',vs:'vs',today:'Today',upcoming:'Upcoming',awaited:'Results awaited',finished:'Finished',partly:'of 6 played',played:'of 132 matches played',updated:'Updated',cols:'Table এর উপরের নাম (comma দিয়ে)',note:'Table এর নিচের লেখা',show:'Show',everyone:'All players',rulesT:'Rules এর title',rules:'Rules (এক লাইনে একটা)'};
+const LAB={title:'বড় নাম',sub:'নামের নিচের লেখা',matches:'Button: Matches',table:'Points table',all:'All fixtures',goals:'Total goals',goalsAll:'goals scored so far',md:'Matchday',mdShort:'MD (ছোট)',vs:'vs',today:'Today',upcoming:'Upcoming',awaited:'Results awaited',finished:'Finished',partly:'of 6 played',played:'of 132 matches played',updated:'Updated',cols:'Table এর উপরের নাম (comma দিয়ে)',note:'Table এর নিচের লেখা',show:'Show',everyone:'All players',rulesT:'Rules এর title',rules:'Rules (এক লাইনে একটা)'};
 const fld=(id,l,v,type)=>`<label>${esc(l)}${type==='area'?`<textarea id="${id}" rows="5">${esc(v)}</textarea>`:`<input id="${id}" type="${type||'text'}" autocomplete="off" value="${esc(v)}">`}</label>`;
 const fill=()=>{$('fn').innerHTML=names.map((n,i)=>fld('n'+i,n,nm(n))).join('');
   $('fd').innerHTML=D.map(d=>fld('d'+d.n,'Matchday '+d.n,dk(d),'date')).join('');
